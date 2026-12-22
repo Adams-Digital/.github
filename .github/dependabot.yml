@@ -2,6 +2,9 @@ version: 2
 
 updates:
   - package-ecosystem: github-actions
+    # Wait 3 days after a release before proposing it. Security updates ignore cooldown.
+    cooldown:
+      default-days: 3
     directory: /
     schedule:
       interval: daily

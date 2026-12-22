@@ -86,9 +86,17 @@ on:
         description: '"true" when the e2e jobs can be skipped for this push; anything else means run them.'
         value: ${{ jobs.gate.outputs.redundant }}
 
+# Least privilege by default; a job that needs more declares it.
+permissions:
+  contents: read
+
 jobs:
   gate:
     name: e2e redundancy gate
+    permissions:
+      contents: read
+      actions: read
+      pull-requests: read
     # arc-runner-org, because this job is a handful of API calls: no checkout,
     # no container, no image pull, nothing on disk. It replaces a multi-GB e2e
     # job on the same runners. A GitHub-hosted runner would bill a minute per
